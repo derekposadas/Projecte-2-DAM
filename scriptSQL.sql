@@ -130,14 +130,12 @@ CREATE TABLE imatge (
 CREATE TABLE ingredient_perfum (
     id_perfum     NUMBER CONSTRAINT nn_ing_perf_id_perfum NOT NULL,
     id_ingredient NUMBER CONSTRAINT nn_ing_perf_id_ingredient NOT NULL,
-    quantitat     NUMBER(2) CONSTRAINT nn_ing_perf_quantitat NOT NULL,
 
     CONSTRAINT pk_ingredient_perfum PRIMARY KEY (id_perfum, id_ingredient),
     CONSTRAINT fk_ing_perf_perfum     FOREIGN KEY (id_perfum)
         REFERENCES perfum(id) ON DELETE CASCADE,
     CONSTRAINT fk_ing_perf_ingredient FOREIGN KEY (id_ingredient)
         REFERENCES ingredient(id),
-    CONSTRAINT ck_ing_perf_quantitat  CHECK (quantitat > 0)
 );
 
 -- ---------------------------------------------------------------------
