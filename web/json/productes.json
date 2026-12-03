@@ -1,0 +1,84 @@
+{
+  "productes": [
+    {
+      "id": 1,
+      "idCategoria": 1,
+      "nom": "Brisa Blava",
+      "descripcio": "Aroma fresca amb notes cítriques i aquàtiques.",
+      "preu": 54.9,
+      "idIva": 1,
+      "contingut": 100,
+      "imatge": "brisa-blava.jpg"
+    },
+    {
+      "id": 2,
+      "idCategoria": 2,
+      "nom": "Marea Serena",
+      "descripcio": "Notes verdes i aromàtiques amb un fons net i suau.",
+      "preu": 49.5,
+      "idIva": 1,
+      "contingut": 75,
+      "imatge": "marea-serena.jpg"
+    },
+    {
+      "id": 3,
+      "idCategoria": 3,
+      "nom": "Costa d’Argent",
+      "descripcio": "Acord cítric i salí amb un toc elegant de fustes clares.",
+      "preu": 58,
+      "idIva": 1,
+      "contingut": 100,
+      "imatge": "costa-argent.jpg"
+    },
+    {
+      "id": 4,
+      "idCategoria": 4,
+      "nom": "Aigua de Lluna",
+      "descripcio": "Flors blanques i notes aquàtiques de caràcter lleuger.",
+      "preu": 42.75,
+      "idIva": 1,
+      "contingut": 50,
+      "imatge": "aigua-lluna.jpg"
+    },
+    {
+      "id": 5,
+      "idCategoria": 5,
+      "nom": "Horitzó Verd",
+      "descripcio": "Cítrics i herbes fresques sobre un fons mineral.",
+      "preu": 61.2,
+      "idIva": 1,
+      "contingut": 100,
+      "imatge": "horitzo-verd.jpg"
+    },
+    {
+      "id": 6,
+      "idCategoria": 6,
+      "nom": "Vent de Sal",
+      "descripcio": "Frescor marina amb un matís especiat i vibrant.",
+      "preu": 52.4,
+      "idIva": 1,
+      "contingut": 75,
+      "imatge": "vent-de-sal.jpg"
+    },
+    {
+      "id": 7,
+      "idCategoria": 7,
+      "nom": "Jardí de Marea",
+      "descripcio": "Flors delicades i fruita fresca amb un toc aquàtic.",
+      "preu": 46.8,
+      "idIva": 1,
+      "contingut": 50,
+      "imatge": "jardi-de-marea.jpg"
+    },
+    {
+      "id": 8,
+      "idCategoria": 8,
+      "nom": "Blau Profund",
+      "descripcio": "Acord fresc i lluminós amb un fons càlid de fustes.",
+      "preu": 64.95,
+      "idIva": 1,
+      "contingut": 100,
+      "imatge": "blau-profund.jpg"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "name": "prova-frontend-productes",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Servidor local de prova per al frontend de productes",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

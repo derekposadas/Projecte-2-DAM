@@ -1,0 +1,46 @@
+{
+  "llibres": [
+    {
+      "id": "01",
+      "llenguatge": "Java",
+      "edicio": "tercera",
+      "autor": "Herbert Schildt"
+    },
+    {
+      "id": "02",
+      "llenguatge": "JavaScript",
+      "edicio": "setena",
+      "autor": "David Flanagan"
+    },
+    {
+      "id": "03",
+      "llenguatge": "Python",
+      "edicio": "cinquena",
+      "autor": "Mark Lutz"
+    },
+    {
+      "id": "04",
+      "llenguatge": "TypeScript",
+      "edicio": "segona",
+      "autor": "Boris Cherny"
+    },
+    {
+      "id": "05",
+      "llenguatge": "PHP",
+      "edicio": "quarta",
+      "autor": "Robin Nixon"
+    },
+    {
+      "id": "06",
+      "llenguatge": "C#",
+      "edicio": "desena",
+      "autor": "Andrew Troelsen"
+    },
+    {
+      "id": "07",
+      "llenguatge": "C++",
+      "edicio": "segona",
+      "autor": "E. Balagurusamy"
+    }
+  ]
+}

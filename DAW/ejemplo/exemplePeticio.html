@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JSON · RA4 · Desenvolupament web en entorn client</title>
+  <link rel="stylesheet" href="estils.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p>CFGS DAW · 2n curs · Mòdul 0612 · RA4</p>
+      <h1><abbr title="Asynchronous JavaScript and XML">AJAX</abbr></h1>
+      <p>Tècnica de desenvolupament web que permet a una pàgina intercanviar dades amb un servidor en segon pla i actualitzar només una part de la pantalla sense haver de recarregar-la per complet.</p>
+    </header>
+
+    <section>
+      <h2>Exemple pràctic amb <code>llibres.json</code></h2>
+      <p>Si serveixes la carpeta amb un servidor local, la pàgina obté el
+        fitxer amb <code>fetch()</code> i l’analitza amb <code>resposta.json()</code>.
+        Si obres l’HTML directament, selecciona <code>llibres.json</code> amb el
+        selector. En aquest cas es llegeix amb <code>fitxer.text()</code> i
+        s’analitza amb <code>JSON.parse()</code>.</p>
+      <p>El codi accedeix al primer llibre, cerca l’identificador
+        <code>"07"</code> i recorre un array d’alumnes dins d’un objecte
+        de JavaScript. Pots seguir els exemples a <code>script.js</code>.</p>
+      <label for="fitxer-json">Selecciona el fitxer JSON de l’exemple</label>
+      <input id="fitxer-json" type="file" accept=".json,application/json">
+      <p id="estat" role="status"></p>
+      <pre id="resultat" hidden></pre>
+    </section>
+  </main>
+</body>
+</html>
