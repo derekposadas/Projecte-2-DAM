@@ -169,8 +169,96 @@ INSERT INTO perfum (id_categoria, nom, descripcio, preu, id_iva, contingut) VALU
 -- ---------------------------------------------------------------------
 -- IMATGE
 -- ---------------------------------------------------------------------
--- Pendent
--- INSERT INTO imatge (id_perfum, url, ordre) VALUES ();
+-- JanPolGuti - Le Mascle
+INSERT INTO imatge (id_perfum, url, ordre) VALUES (1, 'https://res.cloudinary.com/nrnw845x/image/upload/f_auto,q_auto/PerfumPerDefecte', 1);
+INSERT INTO imatge (id_perfum, url, ordre) VALUES (1, 'https://res.cloudinary.com/nrnw845x/image/upload/v1796310457/JanPolGuti-LeMascle1.png', 2);
+INSERT INTO imatge (id_perfum, url, ordre) VALUES (1, 'https://res.cloudinary.com/nrnw845x/image/upload/v1796310606/JanPolGuti-LeMascle2.png', 3);
+INSERT INTO imatge (id_perfum, url, ordre) VALUES (1, 'https://res.cloudinary.com/nrnw845x/image/upload/v1796310630/JanPolGuti-LeMascle3.png', 4);
+INSERT INTO imatge (id_perfum, url, ordre) VALUES (1, 'https://res.cloudinary.com/nrnw845x/image/upload/v1796310655/JanPolGuti-LeMascle4.png', 5);
+-- JanPolGuti - Escandal
+INSERT INTO imatge (id_perfum, url, ordre) VALUES (2, 'https://res.cloudinary.com/nrnw845x/image/upload/f_auto,q_auto/PerfumPerDefecte', 1);
+INSERT INTO imatge (id_perfum, url, ordre) VALUES (2, 'https://res.cloudinary.com/nrnw845x/image/upload/v1796310705/JanPolGuti-Escandol1.png', 2);
+INSERT INTO imatge (id_perfum, url, ordre) VALUES (2, 'https://res.cloudinary.com/nrnw845x/image/upload/v1796310706/JanPolGuti-Escandol2.png', 3);
+INSERT INTO imatge (id_perfum, url, ordre) VALUES (2, 'https://res.cloudinary.com/nrnw845x/image/upload/v1796310706/JanPolGuti-Escandol3.png', 4);
+INSERT INTO imatge (id_perfum, url, ordre) VALUES (2, 'https://res.cloudinary.com/nrnw845x/image/upload/v1796310706/JanPolGuti-Escandol4.png', 5);
+-- Valentina - Nascut a Roma
+INSERT INTO imatge (id_perfum, url, ordre) VALUES (3, 'https://res.cloudinary.com/nrnw845x/image/upload/f_auto,q_auto/PerfumPerDefecte', 1);
+INSERT INTO imatge (id_perfum, url, ordre) VALUES (3, 'https://res.cloudinary.com/nrnw845x/image/upload/v1796310772/Valentina-NascutARoma1.png', 2);
+INSERT INTO imatge (id_perfum, url, ordre) VALUES (3, 'https://res.cloudinary.com/nrnw845x/image/upload/v1796310771/Valentina-NascutARoma2.png', 3);
+INSERT INTO imatge (id_perfum, url, ordre) VALUES (3, 'https://res.cloudinary.com/nrnw845x/image/upload/v1796310771/Valentina-NascutARoma3.png', 4);
+INSERT INTO imatge (id_perfum, url, ordre) VALUES (3, 'https://res.cloudinary.com/nrnw845x/image/upload/v1796310772/Valentina-NascutARoma4.png', 5);
+-- Ines San Laura - Opi Negre
+INSERT INTO imatge (id_perfum, url, ordre) VALUES (4, 'https://res.cloudinary.com/nrnw845x/image/upload/f_auto,q_auto/PerfumPerDefecte', 1);
+INSERT INTO imatge (id_perfum, url, ordre) VALUES (4, 'https://res.cloudinary.com/nrnw845x/image/upload/v1796311059/InesSanLaura-OpiNegre1.png', 2);
+INSERT INTO imatge (id_perfum, url, ordre) VALUES (4, 'https://res.cloudinary.com/nrnw845x/image/upload/v1796311060/InesSanLaura-OpiNegre2.png', 3);
+INSERT INTO imatge (id_perfum, url, ordre) VALUES (4, 'https://res.cloudinary.com/nrnw845x/image/upload/v1796311060/InesSanLaura-OpiNegre3.png', 4);
+INSERT INTO imatge (id_perfum, url, ordre) VALUES (4, 'https://res.cloudinary.com/nrnw845x/image/upload/v1796311059/InesSanLaura-OpiNegre4.png', 5);
+-- Ines San Laura - Lliure
+INSERT INTO imatge (id_perfum, url, ordre) VALUES (5, 'https://res.cloudinary.com/nrnw845x/image/upload/f_auto,q_auto/PerfumPerDefecte', 1);
+INSERT INTO imatge (id_perfum, url, ordre) VALUES (5, 'https://res.cloudinary.com/nrnw845x/image/upload/v1796311298/InesSanLaura-Lliure1.png', 2);
+INSERT INTO imatge (id_perfum, url, ordre) VALUES (5, 'https://res.cloudinary.com/nrnw845x/image/upload/v1796311298/InesSanLaura-Lliure2.png', 3);
+INSERT INTO imatge (id_perfum, url, ordre) VALUES (5, 'https://res.cloudinary.com/nrnw845x/image/upload/v1796311299/InesSanLaura-Lliure3.png', 4);
+INSERT INTO imatge (id_perfum, url, ordre) VALUES (5, 'https://res.cloudinary.com/nrnw845x/image/upload/v1796311297/InesSanLaura-Lliure4.png', 5);
+-- Xanel - Nº 6
+INSERT INTO imatge (id_perfum, url, ordre) VALUES (6, 'https://res.cloudinary.com/nrnw845x/image/upload/f_auto,q_auto/PerfumPerDefecte', 1);
+INSERT INTO imatge (id_perfum, url, ordre) VALUES (6, 'https://res.cloudinary.com/nrnw845x/image/upload/v1796311614/Xanel-N%C2%BA61.png', 2);
+INSERT INTO imatge (id_perfum, url, ordre) VALUES (6, 'https://res.cloudinary.com/nrnw845x/image/upload/v1796311614/Xanel-N%C2%BA62.png', 3);
+INSERT INTO imatge (id_perfum, url, ordre) VALUES (6, 'https://res.cloudinary.com/nrnw845x/image/upload/v1796311615/Xanel-N%C2%BA63.png', 4);
+INSERT INTO imatge (id_perfum, url, ordre) VALUES (6, 'https://res.cloudinary.com/nrnw845x/image/upload/v1796311615/Xanel-N%C2%BA64.png', 5);
+-- Xanel - Blau de Xanel
+INSERT INTO imatge (id_perfum, url, ordre) VALUES (7, 'https://res.cloudinary.com/nrnw845x/image/upload/f_auto,q_auto/PerfumPerDefecte', 1);
+INSERT INTO imatge (id_perfum, url, ordre) VALUES (7, 'https://res.cloudinary.com/nrnw845x/image/upload/v1796311920/Xanel-BlauDeXanel1.png', 2);
+INSERT INTO imatge (id_perfum, url, ordre) VALUES (7, 'https://res.cloudinary.com/nrnw845x/image/upload/v1796311919/Xanel-BlauDeXanel2.png', 3);
+INSERT INTO imatge (id_perfum, url, ordre) VALUES (7, 'https://res.cloudinary.com/nrnw845x/image/upload/v1796311920/Xanel-BlauDeXanel3.png', 4);
+INSERT INTO imatge (id_perfum, url, ordre) VALUES (7, 'https://res.cloudinary.com/nrnw845x/image/upload/v1796311920/Xanel-BlauDeXanel4.png', 5);
+-- Dios - Salvatge
+INSERT INTO imatge (id_perfum, url, ordre) VALUES (8, 'https://res.cloudinary.com/nrnw845x/image/upload/f_auto,q_auto/PerfumPerDefecte', 1);
+INSERT INTO imatge (id_perfum, url, ordre) VALUES (8, 'https://res.cloudinary.com/nrnw845x/image/upload/v1796312125/Dios-Salvatge1.png', 2);
+INSERT INTO imatge (id_perfum, url, ordre) VALUES (8, 'https://res.cloudinary.com/nrnw845x/image/upload/v1796312126/Dios-Salvatge2.png', 3);
+INSERT INTO imatge (id_perfum, url, ordre) VALUES (8, 'https://res.cloudinary.com/nrnw845x/image/upload/v1796312126/Dios-Salvatge3.png', 4);
+INSERT INTO imatge (id_perfum, url, ordre) VALUES (8, 'https://res.cloudinary.com/nrnw845x/image/upload/v1796312128/Dios-Salvatge4.png', 5);
+-- Dios - J''estimo
+INSERT INTO imatge (id_perfum, url, ordre) VALUES (9, 'https://res.cloudinary.com/nrnw845x/image/upload/f_auto,q_auto/PerfumPerDefecte', 1);
+INSERT INTO imatge (id_perfum, url, ordre) VALUES (9, 'https://res.cloudinary.com/nrnw845x/image/upload/v1796312445/Dios-J_estimo1.png', 2);
+INSERT INTO imatge (id_perfum, url, ordre) VALUES (9, 'https://res.cloudinary.com/nrnw845x/image/upload/v1796312446/Dios-J_estimo2.png', 3);
+INSERT INTO imatge (id_perfum, url, ordre) VALUES (9, 'https://res.cloudinary.com/nrnw845x/image/upload/v1796312447/Dios-J_estimo3.png', 4);
+INSERT INTO imatge (id_perfum, url, ordre) VALUES (9, 'https://res.cloudinary.com/nrnw845x/image/upload/v1796312444/Dios-J_estimo4.png', 5);
+-- Jorge Arman - Aigua de Jorge
+INSERT INTO imatge (id_perfum, url, ordre) VALUES (10, 'https://res.cloudinary.com/nrnw845x/image/upload/f_auto,q_auto/PerfumPerDefecte', 1);
+INSERT INTO imatge (id_perfum, url, ordre) VALUES (10, 'https://res.cloudinary.com/nrnw845x/image/upload/v1796312649/JorgeArman-AiguaDeJorge1.png', 2);
+INSERT INTO imatge (id_perfum, url, ordre) VALUES (10, 'https://res.cloudinary.com/nrnw845x/image/upload/v1796312646/JorgeArman-AiguaDeJorge2.png', 3);
+INSERT INTO imatge (id_perfum, url, ordre) VALUES (10, 'https://res.cloudinary.com/nrnw845x/image/upload/v1796312647/JorgeArman-AiguaDeJorge3.png', 4);
+INSERT INTO imatge (id_perfum, url, ordre) VALUES (10, 'https://res.cloudinary.com/nrnw845x/image/upload/v1796312648/JorgeArman-AiguaDeJorge4.png', 5);
+-- Greed - Aventures
+INSERT INTO imatge (id_perfum, url, ordre) VALUES (11, 'https://res.cloudinary.com/nrnw845x/image/upload/f_auto,q_auto/PerfumPerDefecte', 1);
+INSERT INTO imatge (id_perfum, url, ordre) VALUES (11, 'https://res.cloudinary.com/nrnw845x/image/upload/v1796312862/Greed-Aventures1.png', 2);
+INSERT INTO imatge (id_perfum, url, ordre) VALUES (11, 'https://res.cloudinary.com/nrnw845x/image/upload/v1796312864/Greed-Aventures2.png', 3);
+INSERT INTO imatge (id_perfum, url, ordre) VALUES (11, 'https://res.cloudinary.com/nrnw845x/image/upload/v1796312861/Greed-Aventures3.png', 4);
+INSERT INTO imatge (id_perfum, url, ordre) VALUES (11, 'https://res.cloudinary.com/nrnw845x/image/upload/v1796312862/Greed-Aventures4.png', 5);
+-- Tom Audi - Tabac Vainilla
+INSERT INTO imatge (id_perfum, url, ordre) VALUES (12, 'https://res.cloudinary.com/nrnw845x/image/upload/f_auto,q_auto/PerfumPerDefecte', 1);
+INSERT INTO imatge (id_perfum, url, ordre) VALUES (12, 'https://res.cloudinary.com/nrnw845x/image/upload/v1796313082/TomAudi-TabacVainilla1.png', 2);
+INSERT INTO imatge (id_perfum, url, ordre) VALUES (12, 'https://res.cloudinary.com/nrnw845x/image/upload/v1796313083/TomAudi-TabacVainilla2.png', 3);
+INSERT INTO imatge (id_perfum, url, ordre) VALUES (12, 'https://res.cloudinary.com/nrnw845x/image/upload/v1796313083/TomAudi-TabacVainilla3.png', 4);
+INSERT INTO imatge (id_perfum, url, ordre) VALUES (12, 'https://res.cloudinary.com/nrnw845x/image/upload/v1796313084/TomAudi-TabacVainilla4.png', 5);
+-- Germes - Terra de Germes
+INSERT INTO imatge (id_perfum, url, ordre) VALUES (13, 'https://res.cloudinary.com/nrnw845x/image/upload/f_auto,q_auto/PerfumPerDefecte', 1);
+INSERT INTO imatge (id_perfum, url, ordre) VALUES (13, 'https://res.cloudinary.com/nrnw845x/image/upload/v1796313317/Germes-TerraDeGermes1.png', 2);
+INSERT INTO imatge (id_perfum, url, ordre) VALUES (13, 'https://res.cloudinary.com/nrnw845x/image/upload/v1796313319/Germes-TerraDeGermes2.png', 3);
+INSERT INTO imatge (id_perfum, url, ordre) VALUES (13, 'https://res.cloudinary.com/nrnw845x/image/upload/v1796313316/Germes-TerraDeGermes3.png', 4);
+INSERT INTO imatge (id_perfum, url, ordre) VALUES (13, 'https://res.cloudinary.com/nrnw845x/image/upload/v1796313317/Germes-TerraDeGermes4.png', 5);
+-- Karol Herrero - Bona noia
+INSERT INTO imatge (id_perfum, url, ordre) VALUES (14, 'https://res.cloudinary.com/nrnw845x/image/upload/f_auto,q_auto/PerfumPerDefecte', 1);
+INSERT INTO imatge (id_perfum, url, ordre) VALUES (14, 'https://res.cloudinary.com/nrnw845x/image/upload/v1796313557/KarolHerrero-BonaNoia1.png', 2);
+INSERT INTO imatge (id_perfum, url, ordre) VALUES (14, 'https://res.cloudinary.com/nrnw845x/image/upload/v1796313559/KarolHerrero-BonaNoia2.png', 3);
+INSERT INTO imatge (id_perfum, url, ordre) VALUES (14, 'https://res.cloudinary.com/nrnw845x/image/upload/v1796313556/KarolHerrero-BonaNoia3.png', 4);
+INSERT INTO imatge (id_perfum, url, ordre) VALUES (14, 'https://res.cloudinary.com/nrnw845x/image/upload/v1796313557/KarolHerrero-BonaNoia4.png', 5);
+-- Verachi - Cupido
+INSERT INTO imatge (id_perfum, url, ordre) VALUES (15, 'https://res.cloudinary.com/nrnw845x/image/upload/f_auto,q_auto/PerfumPerDefecte', 1);
+INSERT INTO imatge (id_perfum, url, ordre) VALUES (15, 'https://res.cloudinary.com/nrnw845x/image/upload/v1796313806/Versachi-Cupido1.png', 2);
+INSERT INTO imatge (id_perfum, url, ordre) VALUES (15, 'https://res.cloudinary.com/nrnw845x/image/upload/v1796313808/Versachi-Cupido2.png', 3);
+INSERT INTO imatge (id_perfum, url, ordre) VALUES (15, 'https://res.cloudinary.com/nrnw845x/image/upload/v1796313804/Versachi-Cupido3.png', 4);
+INSERT INTO imatge (id_perfum, url, ordre) VALUES (15, 'https://res.cloudinary.com/nrnw845x/image/upload/v1796313805/Versachi-Cupido4.png', 5);
 
 -- ---------------------------------------------------------------------
 -- INGREDIENT_PERFUM
