@@ -1,0 +1,104 @@
+{
+  "info": {
+    "_postman_id": "d0722ef7-b6f4-4e54-b7ba-c0c1cd707733",
+    "name": "ESSENZA API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60821147",
+    "_collection_link": "https://go.postman.co/collection/60821147-d0722ef7-b6f4-4e54-b7ba-c0c1cd707733?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Categories",
+      "item": [
+        {
+          "name": "Llistar categories",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/categories",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "categories"
+              ]
+            },
+            "description": "Retorna el llistat complet de categories (marques) de perfums, ordenades alfabèticament per nom.\n\n  \nS'utilitza per omplir el filtre de categories del catàleg.\n\n**Paràmetres:** cap.\n\n**Resposta correcta:** _**200 OK**_\n\nRetorna una llista JSON. Cada element té:\n\n| **Camp** | **Tipus** | **Descripció** |\n| --- | --- | --- |\n| _id_ | número | Identificador únic de categoría |\n| _nom_ | text | Nom de la categoría |\n\nSi no hi ha cap categoría, retorna una llista buida _\\[\\]_.\n\n**Errors possibles**\n\n| **Codi** | **Quan passa** |\n| --- | --- |\n| _500 Internal Server Error_ | El servidor no pot accedir a la base de dades |"
+          },
+          "response": [
+            {
+              "name": "Llistar categories",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/categories",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "categories"
+                  ]
+                }
+              },
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Vary",
+                  "value": "Origin"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Access-Control-Request-Method"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Access-Control-Request-Headers"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "296"
+                },
+                {
+                  "key": "Date",
+                  "value": "Thu, 10 Dec 2026 14:48:04 GMT"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=60"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                }
+              ],
+              "cookie": [],
+              "body": "[\n  {\n    \"id\": 5,\n    \"nom\": \"Dios\"\n  },\n  {\n    \"id\": 9,\n    \"nom\": \"Germes\"\n  },\n  {\n    \"id\": 7,\n    \"nom\": \"Greed\"\n  },\n  {\n    \"id\": 3,\n    \"nom\": \"Ines San Laura\"\n  },\n  {\n    \"id\": 1,\n    \"nom\": \"Jan Pol Guti\"\n  },\n  {\n    \"id\": 6,\n    \"nom\": \"Jorge Arman\"\n  },\n  {\n    \"id\": 10,\n    \"nom\": \"Karol Herrero\"\n  },\n  {\n    \"id\": 8,\n    \"nom\": \"Tom Audi\"\n  },\n  {\n    \"id\": 2,\n    \"nom\": \"Valentina\"\n  },\n  {\n    \"id\": 11,\n    \"nom\": \"Versachi\"\n  },\n  {\n    \"id\": 4,\n    \"nom\": \"Xanel\"\n  }\n]"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Perfums",
+      "item": []
+    },
+    {
+      "name": "Comandes",
+      "item": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": ""
+    }
+  ]
+}
