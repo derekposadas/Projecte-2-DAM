@@ -1,0 +1,152 @@
+[
+  {
+    "id": 10,
+    "nom": "Aigua de Jorge",
+    "categoria": "Jorge Arman",
+    "preu": 85,
+    "percentatgeIva": 4,
+    "preuAmbIva": 88.4,
+    "contingut": 100,
+    "imatge": "https://res.cloudinary.com/nrnw845x/image/upload/f_auto,q_auto/PerfumPerDefecte"
+  },
+  {
+    "id": 11,
+    "nom": "Aventures",
+    "categoria": "Greed",
+    "preu": 295,
+    "percentatgeIva": 21,
+    "preuAmbIva": 356.95,
+    "contingut": 100,
+    "imatge": "https://res.cloudinary.com/nrnw845x/image/upload/f_auto,q_auto/PerfumPerDefecte"
+  },
+  {
+    "id": 7,
+    "nom": "Blau de Xanel",
+    "categoria": "Xanel",
+    "preu": 135,
+    "percentatgeIva": 21,
+    "preuAmbIva": 163.35,
+    "contingut": 100,
+    "imatge": "https://res.cloudinary.com/nrnw845x/image/upload/f_auto,q_auto/PerfumPerDefecte"
+  },
+  {
+    "id": 14,
+    "nom": "Bona Noia",
+    "categoria": "Karol Herrero",
+    "preu": 118,
+    "percentatgeIva": 21,
+    "preuAmbIva": 142.78,
+    "contingut": 80,
+    "imatge": "https://res.cloudinary.com/nrnw845x/image/upload/f_auto,q_auto/PerfumPerDefecte"
+  },
+  {
+    "id": 15,
+    "nom": "Cupido",
+    "categoria": "Versachi",
+    "preu": 92,
+    "percentatgeIva": 4,
+    "preuAmbIva": 95.68,
+    "contingut": 100,
+    "imatge": "https://res.cloudinary.com/nrnw845x/image/upload/f_auto,q_auto/PerfumPerDefecte"
+  },
+  {
+    "id": 2,
+    "nom": "Escàndol",
+    "categoria": "Jan Pol Guti",
+    "preu": 95,
+    "percentatgeIva": 21,
+    "preuAmbIva": 114.95,
+    "contingut": 80,
+    "imatge": "https://res.cloudinary.com/nrnw845x/image/upload/f_auto,q_auto/PerfumPerDefecte"
+  },
+  {
+    "id": 9,
+    "nom": "J'estimo",
+    "categoria": "Dios",
+    "preu": 105,
+    "percentatgeIva": 10,
+    "preuAmbIva": 115.5,
+    "contingut": 50,
+    "imatge": "https://res.cloudinary.com/nrnw845x/image/upload/f_auto,q_auto/PerfumPerDefecte"
+  },
+  {
+    "id": 1,
+    "nom": "Le Mascle",
+    "categoria": "Jan Pol Guti",
+    "preu": 89,
+    "percentatgeIva": 21,
+    "preuAmbIva": 107.69,
+    "contingut": 125,
+    "imatge": "https://res.cloudinary.com/nrnw845x/image/upload/f_auto,q_auto/PerfumPerDefecte"
+  },
+  {
+    "id": 5,
+    "nom": "Lliure",
+    "categoria": "Ines San Laura",
+    "preu": 99,
+    "percentatgeIva": 10,
+    "preuAmbIva": 108.9,
+    "contingut": 50,
+    "imatge": "https://res.cloudinary.com/nrnw845x/image/upload/f_auto,q_auto/PerfumPerDefecte"
+  },
+  {
+    "id": 6,
+    "nom": "Nº 6",
+    "categoria": "Xanel",
+    "preu": 150,
+    "percentatgeIva": 21,
+    "preuAmbIva": 181.5,
+    "contingut": 100,
+    "imatge": "https://res.cloudinary.com/nrnw845x/image/upload/f_auto,q_auto/PerfumPerDefecte"
+  },
+  {
+    "id": 3,
+    "nom": "Nascut a Roma",
+    "categoria": "Valentina",
+    "preu": 110,
+    "percentatgeIva": 21,
+    "preuAmbIva": 133.1,
+    "contingut": 100,
+    "imatge": "https://res.cloudinary.com/nrnw845x/image/upload/f_auto,q_auto/PerfumPerDefecte"
+  },
+  {
+    "id": 4,
+    "nom": "Opi Negre",
+    "categoria": "Ines San Laura",
+    "preu": 125,
+    "percentatgeIva": 21,
+    "preuAmbIva": 151.25,
+    "contingut": 90,
+    "imatge": "https://res.cloudinary.com/nrnw845x/image/upload/f_auto,q_auto/PerfumPerDefecte"
+  },
+  {
+    "id": 8,
+    "nom": "Salvatge",
+    "categoria": "Dios",
+    "preu": 120,
+    "percentatgeIva": 21,
+    "preuAmbIva": 145.2,
+    "contingut": 100,
+    "imatge": "https://res.cloudinary.com/nrnw845x/image/upload/f_auto,q_auto/PerfumPerDefecte"
+  },
+  {
+    "id": 12,
+    "nom": "Tabac Vainilla",
+    "categoria": "Tom Audi",
+    "preu": 240,
+    "percentatgeIva": 21,
+    "preuAmbIva": 290.4,
+    "contingut": 50,
+    "imatge": "https://res.cloudinary.com/nrnw845x/image/upload/f_auto,q_auto/PerfumPerDefecte"
+  },
+  {
+    "id": 13,
+    "nom": "Terra de Germes",
+    "categoria": "Germes",
+    "preu": 115,
+    "percentatgeIva": 10,
+    "preuAmbIva": 126.5,
+    "contingut": 100,
+    "imatge": "https://res.cloudinary.com/nrnw845x/image/upload/f_auto,q_auto/PerfumPerDefecte"
+  }
+]

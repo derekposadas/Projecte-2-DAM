@@ -1,0 +1,28 @@
+{
+  "id": 1,
+  "nom": "Le Mascle",
+  "descripcio": "Fragància masculina fresca i especiada amb lavanda, cardamom i un fons càlid de vainilla.",
+  "categoria": {
+    "id": 1,
+    "nom": "Jan Pol Guti"
+  },
+  "preu": 89,
+  "percentatgeIva": 21,
+  "preuAmbIva": 107.69,
+  "contingut": 125,
+  "imatges": [
+    "https://res.cloudinary.com/nrnw845x/image/upload/f_auto,q_auto/PerfumPerDefecte",
+    "https://res.cloudinary.com/nrnw845x/image/upload/v1796310457/JanPolGuti-LeMascle1.png",
+    "https://res.cloudinary.com/nrnw845x/image/upload/v1796310606/JanPolGuti-LeMascle2.png",
+    "https://res.cloudinary.com/nrnw845x/image/upload/v1796310630/JanPolGuti-LeMascle3.png",
+    "https://res.cloudinary.com/nrnw845x/image/upload/v1796310655/JanPolGuti-LeMascle4.png"
+  ],
+  "ingredients": [
+    "Aigua destilada",
+    "Cardamom",
+    "Etanol",
+    "Fixador",
+    "Lavanda",
+    "Vainilla"
+  ]
+}

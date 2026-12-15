@@ -1,0 +1,310 @@
+[
+  {
+    "id": 2,
+    "nom": "Aigua destilada"
+  },
+  {
+    "id": 26,
+    "nom": "Aldehids"
+  },
+  {
+    "id": 35,
+    "nom": "Alfàbrega"
+  },
+  {
+    "id": 67,
+    "nom": "Ambre"
+  },
+  {
+    "id": 25,
+    "nom": "Ambroxan"
+  },
+  {
+    "id": 54,
+    "nom": "Ametlla"
+  },
+  {
+    "id": 29,
+    "nom": "Aranja"
+  },
+  {
+    "id": 72,
+    "nom": "Bedoll"
+  },
+  {
+    "id": 68,
+    "nom": "Benjuí"
+  },
+  {
+    "id": 4,
+    "nom": "Bergamota"
+  },
+  {
+    "id": 50,
+    "nom": "Cacau"
+  },
+  {
+    "id": 51,
+    "nom": "Cafè"
+  },
+  {
+    "id": 21,
+    "nom": "Canyella"
+  },
+  {
+    "id": 53,
+    "nom": "Caramel"
+  },
+  {
+    "id": 22,
+    "nom": "Cardamom"
+  },
+  {
+    "id": 61,
+    "nom": "Cassis"
+  },
+  {
+    "id": 14,
+    "nom": "Cedre"
+  },
+  {
+    "id": 70,
+    "nom": "Ciprès"
+  },
+  {
+    "id": 37,
+    "nom": "Clau"
+  },
+  {
+    "id": 55,
+    "nom": "Coco"
+  },
+  {
+    "id": 64,
+    "nom": "Cuir"
+  },
+  {
+    "id": 17,
+    "nom": "Encens"
+  },
+  {
+    "id": 1,
+    "nom": "Etanol"
+  },
+  {
+    "id": 33,
+    "nom": "Farigola"
+  },
+  {
+    "id": 63,
+    "nom": "Figa"
+  },
+  {
+    "id": 3,
+    "nom": "Fixador"
+  },
+  {
+    "id": 47,
+    "nom": "Flor de taronger"
+  },
+  {
+    "id": 43,
+    "nom": "Gardènia"
+  },
+  {
+    "id": 48,
+    "nom": "Gerani"
+  },
+  {
+    "id": 60,
+    "nom": "Gerds"
+  },
+  {
+    "id": 10,
+    "nom": "Gessamí"
+  },
+  {
+    "id": 36,
+    "nom": "Gingebre"
+  },
+  {
+    "id": 20,
+    "nom": "Haba tonka"
+  },
+  {
+    "id": 49,
+    "nom": "Heliotrop"
+  },
+  {
+    "id": 40,
+    "nom": "Iris"
+  },
+  {
+    "id": 27,
+    "nom": "ISO E Super"
+  },
+  {
+    "id": 69,
+    "nom": "Làbdanum"
+  },
+  {
+    "id": 8,
+    "nom": "Lavanda"
+  },
+  {
+    "id": 30,
+    "nom": "Llima"
+  },
+  {
+    "id": 5,
+    "nom": "Llimona"
+  },
+  {
+    "id": 62,
+    "nom": "Maduixa"
+  },
+  {
+    "id": 44,
+    "nom": "Magnòlia"
+  },
+  {
+    "id": 28,
+    "nom": "Mandarina"
+  },
+  {
+    "id": 52,
+    "nom": "Mel"
+  },
+  {
+    "id": 31,
+    "nom": "Menta"
+  },
+  {
+    "id": 24,
+    "nom": "Mesc blanc"
+  },
+  {
+    "id": 18,
+    "nom": "Mirra"
+  },
+  {
+    "id": 73,
+    "nom": "Molsa de roure"
+  },
+  {
+    "id": 41,
+    "nom": "Muguet"
+  },
+  {
+    "id": 7,
+    "nom": "Neroli"
+  },
+  {
+    "id": 74,
+    "nom": "Notes marines"
+  },
+  {
+    "id": 38,
+    "nom": "Nou moscada"
+  },
+  {
+    "id": 46,
+    "nom": "Orquídia"
+  },
+  {
+    "id": 66,
+    "nom": "Oud"
+  },
+  {
+    "id": 16,
+    "nom": "Pachulí"
+  },
+  {
+    "id": 23,
+    "nom": "Pebre"
+  },
+  {
+    "id": 45,
+    "nom": "Peònia"
+  },
+  {
+    "id": 57,
+    "nom": "Pera"
+  },
+  {
+    "id": 71,
+    "nom": "Pi"
+  },
+  {
+    "id": 59,
+    "nom": "Pinya"
+  },
+  {
+    "id": 58,
+    "nom": "Poma"
+  },
+  {
+    "id": 56,
+    "nom": "Préssec"
+  },
+  {
+    "id": 77,
+    "nom": "Rom"
+  },
+  {
+    "id": 32,
+    "nom": "Romaní"
+  },
+  {
+    "id": 9,
+    "nom": "Rosa"
+  },
+  {
+    "id": 39,
+    "nom": "Safrà"
+  },
+  {
+    "id": 34,
+    "nom": "Sàlvia"
+  },
+  {
+    "id": 13,
+    "nom": "Sàndal"
+  },
+  {
+    "id": 65,
+    "nom": "Tabac"
+  },
+  {
+    "id": 6,
+    "nom": "Taronja"
+  },
+  {
+    "id": 76,
+    "nom": "Te negre"
+  },
+  {
+    "id": 75,
+    "nom": "Te verd"
+  },
+  {
+    "id": 42,
+    "nom": "Tuberosa"
+  },
+  {
+    "id": 19,
+    "nom": "Vainilla"
+  },
+  {
+    "id": 15,
+    "nom": "Vetiver"
+  },
+  {
+    "id": 12,
+    "nom": "Violeta"
+  },
+  {
+    "id": 11,
+    "nom": "Ylang-ylang"
+  }
+]
