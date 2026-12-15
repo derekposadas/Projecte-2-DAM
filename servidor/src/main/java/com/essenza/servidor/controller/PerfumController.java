@@ -1,12 +1,13 @@
 package com.essenza.servidor.controller;
 
-import java.math.BigDecimal;
 import java.util.List;
 
 import org.springframework.web.bind.annotation.*;
 
 import com.essenza.servidor.dto.*;
 import com.essenza.servidor.service.PerfumService;
+
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/api/perfums")
@@ -18,14 +19,16 @@ public class PerfumController {
         this.perfumService = perfumService;
     }
 
-    // GET /api/perfums?categoria=1&preuMin=50&preuMax=150&text=mascle  (tots opcionals)
+    // GET /api/perfums → tots els perfums
     @GetMapping
-    public List<PerfumResumDTO> llistar(
-            @RequestParam(name = "categoria", required = false) Long categoriaId,
-            @RequestParam(required = false) BigDecimal preuMin,
-            @RequestParam(required = false) BigDecimal preuMax,
-            @RequestParam(required = false) String text) {
-        return perfumService.cercar(categoriaId, preuMin, preuMax, text);
+    public List<PerfumResumDTO> llistar() {
+        return perfumService.llistarTots();
+    }
+
+    // POST /api/perfums/cerca → perfums filtrats
+    @PostMapping("/cerca")
+    public List<PerfumResumDTO> cercar(@Valid @RequestBody FiltrePerfumsDTO filtre) {
+        return perfumService.cercar(filtre);
     }
 
     // GET /api/perfums/1

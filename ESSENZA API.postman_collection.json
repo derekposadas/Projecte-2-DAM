@@ -104,7 +104,7 @@
                 "perfums"
               ]
             },
-            "description": "Retorna el llsitat complet de perfums (resumit), ordenats alfabèticament per nom.\n\nS'utilitza per omplir els perfums del catàleg.\n\n**Paràmetres:** cap.\n\n**Resposta correcta:** _**200 OK**_.\n\nRetorna una llista JSON. Cada element té:\n\n| **Camp** | **Tipus** | **Descripció** |\n| --- | --- | --- |\n| id | número | Identificador únic de perfum |\n| nom | text | Nom del perfum |\n| categoria | text | Categoría (marca) del perfum |\n| preu | número | Preu base del perfum |\n| percentatgeIva | número | Percentatge de l'IVA que aplica al perfum |\n| preuAmbIva | número (real) | Preu amb IVA inclòs ja calculat |\n| contingut | número | Contingut en ml que té el perfum |\n| imatge | text | URL del perfum per al catàleg |\n\nSi no hi ha cap perfum, retorna una llista buida _\\[\\]_.\n\n**Errors possibles:**\n\n| **Codi** | **Quan passa** |\n| --- | --- |\n| _500 Internal Server Error_ | El servidor no pot accedir a la base de dades |"
+            "description": "Retorna el llsitat complet de perfums (resumit), ordenats alfabèticament per nom.\n\nS'utilitza per omplir els perfums del catàleg.\n\n**Paràmetres:** cap.\n\n**Resposta correcta:** _**200 OK**_.\n\nRetorna una llista JSON. Cada element té:\n\n| **Camp** | **Tipus** | **Descripció** |\n| --- | --- | --- |\n| id | número | Identificador únic de perfum |\n| nom | text | Nom del perfum |\n| categoria | text | Categoría (marca) del perfum |\n| preu | decimal | Preu unitari sense IVA (€) |\n| percentatgeIva | decimal | Percentatge d'IVA aplicat |\n| preuAmbIva | decimal | Preu unitari amb IVA inclòs, arrodonit a dos decimals (€) |\n| contingut | número | Contingut en ml que té el perfum |\n| imatge | text | URL del perfum per al catàleg |\n\nSi no hi ha cap perfum, retorna una llista buida _\\[\\]_.\n\n**Errors possibles:**\n\n``` markdown\n| Codi | `codi` de l'error | Quan passa |\n|------|-------------------|------------|\n| `500` | `ERROR_INTERN` | El servidor no pot accedir a la base de dades |\n\n ```"
           },
           "response": [
             {
@@ -164,280 +164,6 @@
           ]
         },
         {
-          "name": "Filtrar per categoria",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/api/perfums?categoria=3",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "perfums"
-              ],
-              "query": [
-                {
-                  "key": "categoria",
-                  "value": "3",
-                  "description": "Categoria Ines San Laura"
-                }
-              ]
-            },
-            "description": "Cas de prova de _GET /api/perfums_: filtra els perfums per la categoría.\n\n**Petició:** _?categoria=3_\n\n**Resultat esperat -** _**200 OK**_**:** 2 perfums, els de la categoría _Ines San Laura_."
-          },
-          "response": [
-            {
-              "name": "Filtrar per categoria",
-              "originalRequest": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/api/perfums?categoria=3",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "api",
-                    "perfums"
-                  ],
-                  "query": [
-                    {
-                      "key": "categoria",
-                      "value": "3",
-                      "description": "Categoria Ines San Laura"
-                    }
-                  ]
-                }
-              },
-              "status": "OK",
-              "code": 200,
-              "_postman_previewlanguage": "json",
-              "header": [
-                {
-                  "key": "Vary",
-                  "value": "Origin"
-                },
-                {
-                  "key": "Vary",
-                  "value": "Access-Control-Request-Method"
-                },
-                {
-                  "key": "Vary",
-                  "value": "Access-Control-Request-Headers"
-                },
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                },
-                {
-                  "key": "Content-Length",
-                  "value": "423"
-                },
-                {
-                  "key": "Date",
-                  "value": "Thu, 10 Dec 2026 15:52:24 GMT"
-                },
-                {
-                  "key": "Keep-Alive",
-                  "value": "timeout=60"
-                },
-                {
-                  "key": "Connection",
-                  "value": "keep-alive"
-                }
-              ],
-              "cookie": [],
-              "body": "[\n  {\n    \"id\": 5,\n    \"nom\": \"Lliure\",\n    \"categoria\": \"Ines San Laura\",\n    \"preu\": 99,\n    \"percentatgeIva\": 10,\n    \"preuAmbIva\": 108.9,\n    \"contingut\": 50,\n    \"imatge\": \"https://res.cloudinary.com/nrnw845x/image/upload/f_auto,q_auto/PerfumPerDefecte\"\n  },\n  {\n    \"id\": 4,\n    \"nom\": \"Opi Negre\",\n    \"categoria\": \"Ines San Laura\",\n    \"preu\": 125,\n    \"percentatgeIva\": 21,\n    \"preuAmbIva\": 151.25,\n    \"contingut\": 90,\n    \"imatge\": \"https://res.cloudinary.com/nrnw845x/image/upload/f_auto,q_auto/PerfumPerDefecte\"\n  }\n]"
-            }
-          ]
-        },
-        {
-          "name": "Filtrar per preu",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/api/perfums?preuMin=100&preuMax=150",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "perfums"
-              ],
-              "query": [
-                {
-                  "key": "preuMin",
-                  "value": "100"
-                },
-                {
-                  "key": "preuMax",
-                  "value": "150"
-                }
-              ]
-            },
-            "description": "Cas de prova de _GET /api/perfums_: filtra els perfums pel preu amb IVA inclòs.\n\n**Petició:** _?preuMin=100&preuMax=150_\n\n**Resultat esperat -** _**200 OK**_**:** 8 perfums, tots amb _preuAmbIva_ entre 100 i 150 €."
-          },
-          "response": [
-            {
-              "name": "Filtrar per preu",
-              "originalRequest": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/api/perfums?preuMin=100&preuMax=150",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "api",
-                    "perfums"
-                  ],
-                  "query": [
-                    {
-                      "key": "preuMin",
-                      "value": "100"
-                    },
-                    {
-                      "key": "preuMax",
-                      "value": "150"
-                    }
-                  ]
-                }
-              },
-              "status": "",
-              "code": 200,
-              "_postman_previewlanguage": "json",
-              "header": [
-                {
-                  "key": "Vary",
-                  "value": "Origin"
-                },
-                {
-                  "key": "Vary",
-                  "value": "Access-Control-Request-Method"
-                },
-                {
-                  "key": "Vary",
-                  "value": "Access-Control-Request-Headers"
-                },
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                },
-                {
-                  "key": "Content-Length",
-                  "value": "1675"
-                },
-                {
-                  "key": "Date",
-                  "value": "Mon, 14 Dec 2026 14:30:10 GMT"
-                },
-                {
-                  "key": "Keep-Alive",
-                  "value": "timeout=60"
-                },
-                {
-                  "key": "Connection",
-                  "value": "keep-alive"
-                }
-              ],
-              "cookie": [],
-              "body": "[\n  {\n    \"id\": 14,\n    \"nom\": \"Bona Noia\",\n    \"categoria\": \"Karol Herrero\",\n    \"preu\": 118,\n    \"percentatgeIva\": 21,\n    \"preuAmbIva\": 142.78,\n    \"contingut\": 80,\n    \"imatge\": \"https://res.cloudinary.com/nrnw845x/image/upload/f_auto,q_auto/PerfumPerDefecte\"\n  },\n  {\n    \"id\": 2,\n    \"nom\": \"Escàndol\",\n    \"categoria\": \"Jan Pol Guti\",\n    \"preu\": 95,\n    \"percentatgeIva\": 21,\n    \"preuAmbIva\": 114.95,\n    \"contingut\": 80,\n    \"imatge\": \"https://res.cloudinary.com/nrnw845x/image/upload/f_auto,q_auto/PerfumPerDefecte\"\n  },\n  {\n    \"id\": 9,\n    \"nom\": \"J'estimo\",\n    \"categoria\": \"Dios\",\n    \"preu\": 105,\n    \"percentatgeIva\": 10,\n    \"preuAmbIva\": 115.5,\n    \"contingut\": 50,\n    \"imatge\": \"https://res.cloudinary.com/nrnw845x/image/upload/f_auto,q_auto/PerfumPerDefecte\"\n  },\n  {\n    \"id\": 1,\n    \"nom\": \"Le Mascle\",\n    \"categoria\": \"Jan Pol Guti\",\n    \"preu\": 89,\n    \"percentatgeIva\": 21,\n    \"preuAmbIva\": 107.69,\n    \"contingut\": 125,\n    \"imatge\": \"https://res.cloudinary.com/nrnw845x/image/upload/f_auto,q_auto/PerfumPerDefecte\"\n  },\n  {\n    \"id\": 5,\n    \"nom\": \"Lliure\",\n    \"categoria\": \"Ines San Laura\",\n    \"preu\": 99,\n    \"percentatgeIva\": 10,\n    \"preuAmbIva\": 108.9,\n    \"contingut\": 50,\n    \"imatge\": \"https://res.cloudinary.com/nrnw845x/image/upload/f_auto,q_auto/PerfumPerDefecte\"\n  },\n  {\n    \"id\": 3,\n    \"nom\": \"Nascut a Roma\",\n    \"categoria\": \"Valentina\",\n    \"preu\": 110,\n    \"percentatgeIva\": 21,\n    \"preuAmbIva\": 133.1,\n    \"contingut\": 100,\n    \"imatge\": \"https://res.cloudinary.com/nrnw845x/image/upload/f_auto,q_auto/PerfumPerDefecte\"\n  },\n  {\n    \"id\": 8,\n    \"nom\": \"Salvatge\",\n    \"categoria\": \"Dios\",\n    \"preu\": 120,\n    \"percentatgeIva\": 21,\n    \"preuAmbIva\": 145.2,\n    \"contingut\": 100,\n    \"imatge\": \"https://res.cloudinary.com/nrnw845x/image/upload/f_auto,q_auto/PerfumPerDefecte\"\n  },\n  {\n    \"id\": 13,\n    \"nom\": \"Terra de Germes\",\n    \"categoria\": \"Germes\",\n    \"preu\": 115,\n    \"percentatgeIva\": 10,\n    \"preuAmbIva\": 126.5,\n    \"contingut\": 100,\n    \"imatge\": \"https://res.cloudinary.com/nrnw845x/image/upload/f_auto,q_auto/PerfumPerDefecte\"\n  }\n]"
-            }
-          ]
-        },
-        {
-          "name": "Cercar per text",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/api/perfums?text=aigua",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "perfums"
-              ],
-              "query": [
-                {
-                  "key": "text",
-                  "value": "aigua"
-                }
-              ]
-            },
-            "description": "Cas de prova de _GET /api/perfums_: filtra els perfums pel nom.\n\n**Petició:** _?text=aigua_\n\n**Resultat esperat -** _**200 OK**_**:** 1 perfum, amb nom _Aigua de Jorge_"
-          },
-          "response": [
-            {
-              "name": "Cercar per text",
-              "originalRequest": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/api/perfums?text=aigua",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "api",
-                    "perfums"
-                  ],
-                  "query": [
-                    {
-                      "key": "text",
-                      "value": "aigua"
-                    }
-                  ]
-                }
-              },
-              "status": "",
-              "code": 200,
-              "_postman_previewlanguage": "json",
-              "header": [
-                {
-                  "key": "Vary",
-                  "value": "Origin"
-                },
-                {
-                  "key": "Vary",
-                  "value": "Access-Control-Request-Method"
-                },
-                {
-                  "key": "Vary",
-                  "value": "Access-Control-Request-Headers"
-                },
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                },
-                {
-                  "key": "Content-Length",
-                  "value": "215"
-                },
-                {
-                  "key": "Date",
-                  "value": "Mon, 14 Dec 2026 14:31:50 GMT"
-                },
-                {
-                  "key": "Keep-Alive",
-                  "value": "timeout=60"
-                },
-                {
-                  "key": "Connection",
-                  "value": "keep-alive"
-                }
-              ],
-              "cookie": [],
-              "body": "[\n  {\n    \"id\": 10,\n    \"nom\": \"Aigua de Jorge\",\n    \"categoria\": \"Jorge Arman\",\n    \"preu\": 85,\n    \"percentatgeIva\": 4,\n    \"preuAmbIva\": 88.4,\n    \"contingut\": 100,\n    \"imatge\": \"https://res.cloudinary.com/nrnw845x/image/upload/f_auto,q_auto/PerfumPerDefecte\"\n  }\n]"
-            }
-          ]
-        },
-        {
           "name": "Fitxa de perfum",
           "request": {
             "method": "GET",
@@ -453,7 +179,7 @@
                 "1"
               ]
             },
-            "description": "Retorna la fitxa completa d'un perfum en base al seu identificador.\n\nS'utiliza per mostrar la pàgina de detall del perfum.\n\n**Paràmetres de ruta**\n\n|  |  |\n| --- | --- |\n|  |  |\n\n**Resposta correcta -** _**200 OK**_\n\n|  |  |\n| --- | --- |\n|  |  |\n\n**Errors possibles**\n\n| **Codi** | **Quan passa** |\n| --- | --- |\n|  |  |"
+            "description": "Retorna la fitxa completa d'un perfum en base al seu identificador.\n\nS'utiliza per mostrar la pàgina de detall del perfum.\n\n**Paràmetres de ruta**\n\n| Paràmetre | Tipus | **Obligatori** | **Descripció** |\n| --- | --- | --- | --- |\n| _id_ | número | Si | Identificador del perfum |\n\n**Resposta correcta -** _**200 OK**_\n\n| Camp | Tipus | **Descripció** |\n| --- | --- | --- |\n| _id_ | número | Identificador del perfum |\n| _nom_ | text | Nom del perfum |\n| _descripció_ | text | Descripció del perfum |\n| categoría | objecte | Categoria (marca) del perfum, amb _id_ i _nom_ |\n| _preu_ | decimal | Preu unitari sense IVA (€) |\n| _percentatgeIva_ | decimal | Percentatge d'IVA aplicat |\n| _preuAmbIva_ | decimal | Preu unitari amb IVA inclòs arrodonit a dos decimals (€) |\n| _contingut_ | número | Contingut del flascó en mil·lilitres |\n| _imatges_ | array | URL de les imatges, ordenades per posició |\n| _ingredients_ | array | Noms dels ingredients, ordenats alfabèticament |\n\n**Errors possibles**\n\n| **Codi** | **Quan passa** |\n| --- | --- |\n| _400 Bad Request_ | L'_id_ no és un número |\n| _404 Not Found_ | No existeix cap perfum amb aquest _id_ |\n| _500 Internal Server Error_ | El servidor no pot accedir a la base de dades |"
           },
           "response": [
             {
@@ -531,7 +257,7 @@
                 "999"
               ]
             },
-            "description": "Cas de prova d'error: demana la fitxa d'un perfum amb un identificador que no existeix a la base de dades.\n\nServeix per controlar que el servidor respon amb un error controlat en lloc de retornar dades buides o fallar.\n\n**Petició**\n\n_GET /api/perfums/999_ - l'id 999 no correspon a cap perfum.\n\n**Resultat esperat -** _**404 Not Found**_\n\nEl servidor retorna un JSON d'error amb aquestst camps:\n\nStartFragment\n\n``` markdown\n| Camp | Tipus | Descripció |\n|------|-------|------------|\n| `timestamp` | data i hora | Moment en què s'ha produït l'error |\n| `status` | enter | Codi HTTP (`404`) |\n| `error` | text | Descripció del codi (`Not Found`) |\n| `message` | text | Motiu de l'error (`No existeix cap perfum amb id 999`) |\n| `path` | text | Ruta que s'ha demanat |\n\n ```\n\nEndFragment  \n  \n**Criteri d'acceptació**\n\n- El codi de resposta es _404_.\n    \n- La resposta no conté dades de cap perfum."
+            "description": "Cas de prova d'error: demana la fitxa d'un perfum amb un identificador que no existeix a la base de dades.\n\nServeix per controlar que el servidor respon amb un error controlat en lloc de retornar dades buides o fallar.\n\n**Petició**\n\n_GET /api/perfums/999_ - l'id 999 no correspon a cap perfum.\n\n**Resultat esperat -** _**404 Not Found**_\n\nEl servidor retorna un JSON d'error amb aquestst camps:\n\n``` markdown\n| Camp | Tipus | Descripció |\n|------|-------|------------|\n| `timestamp` | data i hora | Moment en què s'ha produït l'error |\n| `status` | enter | Codi HTTP (`404`) |\n| `error` | text | Descripció del codi (`Not Found`) |\n| `message` | text | Motiu de l'error (`No existeix cap perfum amb id 999`) |\n| `path` | text | Ruta que s'ha demanat |\n\n ```\n\n**Criteri d'acceptació**\n\n- El codi de resposta es _404_.\n    \n- La resposta no conté dades de cap perfum."
           },
           "response": [
             {
@@ -592,12 +318,1133 @@
               "body": "{\n  \"timestamp\": \"2026-12-14T14:33:19.464Z\",\n  \"status\": 404,\n  \"error\": \"Not Found\",\n  \"path\": \"/api/perfums/999\"\n}"
             }
           ]
+        },
+        {
+          "name": "Cercar perfums",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "[\"\", [], [], [null, null]]",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/perfums/cerca",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "perfums",
+                "cerca"
+              ]
+            },
+            "description": "Retorna els perfums que compleixen els filtres indicats, ordenats alfabèticament per nom.\n\nS'utilitza per als filtres del catàleg. És un _POST_ perquè els filtres s'envien al cos de la petició, però **no modifica cap dada**.\n\n**Capçeleta obligatoria:** _Content-Type: application/json_\n\n**Cos de la petició**\n\nUn array JSON de 4 posicions:\n\n``` json\n[ \"text\", [idsCategories], [idsIngredients], [preuMin, preuMax] ]\n\n ```\n\n``` markdown\n| Posició | Tipus | Descripció | Sense filtre |\n|---------|-------|------------|--------------|\n| 0 | text | Text que ha de contenir el nom del perfum. No distingeix majúscules | `\"\"` o `null` |\n| 1 | llista de números | Ids de categories. Es retornen els perfums de **totes** les categories seleccionades | `[]` o `null` |\n| 2 | llista de números | Ids d'ingredients. Es retornen els perfums que contenen **algun** dels ingredients seleccionats | `[]` o `null` |\n| 3 | llista de 2 decimals | `[preuMin, preuMax]` **amb IVA inclòs** (€). Es pot posar `null` a una posició per no limitar-la | `[null, null]` o `null` |\n\n ```\n\nTots els filtres es combinen: el perfum ha de complir-los tots alhora.\n\nEls ids de categories s'obtenen de _GET /api/categories_ i els d'ingredients de _GET /api/ingredients_.\n\n**Resposta correcta -** _**200 OK**_\n\nMateix format que _GET /api/perfums_. Si cap perfum compleix els filtres, retorna una llista buida _\\[\\]_.\n\n**Errors possibles**\n\n``` markdown\n| Codi | `codi` de l'error | Quan passa |\n|------|-------------------|------------|\n| `400` | `VALIDACIO` | La posició de preu no té exactament 2 valors, o algun preu és negatiu |\n| `400` | `PREU_INVALID` | El preu mínim és més gran que el màxim |\n| `400` | `JSON_INVALID` | El cos no és un JSON vàlid o l'array té més de 4 posicions |\n| `415` | `TIPUS_CONTINGUT_INVALID` | Falta la capçalera `Content-Type: application/json` |\n| `500` | `ERROR_INTERN` | El servidor no pot accedir a la base de dades |\n\n ```\n\n**Format dels errors**\n\n``` json\n{ \"codi\": \"VALIDACIO\", \"missatge\": \"Hi ha camps incorrectes\", \"camps\": { \"preu\": \"El filtre de preu ha de tenir exactament 2 posicions [mínim, màxim]\" } }\n\n ```"
+          },
+          "response": [
+            {
+              "name": "Cercar perfums",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "[\"\", [], [], [null, null]]",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/perfums/cerca",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "perfums",
+                    "cerca"
+                  ]
+                }
+              },
+              "status": "",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Vary",
+                  "value": "Origin"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Access-Control-Request-Method"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Access-Control-Request-Headers"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "3134"
+                },
+                {
+                  "key": "Date",
+                  "value": "Tue, 15 Dec 2026 15:22:08 GMT"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=60"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                }
+              ],
+              "cookie": [],
+              "body": "[\n  {\n    \"id\": 10,\n    \"nom\": \"Aigua de Jorge\",\n    \"categoria\": \"Jorge Arman\",\n    \"preu\": 85,\n    \"percentatgeIva\": 4,\n    \"preuAmbIva\": 88.4,\n    \"contingut\": 100,\n    \"imatge\": \"https://res.cloudinary.com/nrnw845x/image/upload/f_auto,q_auto/PerfumPerDefecte\"\n  },\n  {\n    \"id\": 11,\n    \"nom\": \"Aventures\",\n    \"categoria\": \"Greed\",\n    \"preu\": 295,\n    \"percentatgeIva\": 21,\n    \"preuAmbIva\": 356.95,\n    \"contingut\": 100,\n    \"imatge\": \"https://res.cloudinary.com/nrnw845x/image/upload/f_auto,q_auto/PerfumPerDefecte\"\n  },\n  {\n    \"id\": 7,\n    \"nom\": \"Blau de Xanel\",\n    \"categoria\": \"Xanel\",\n    \"preu\": 135,\n    \"percentatgeIva\": 21,\n    \"preuAmbIva\": 163.35,\n    \"contingut\": 100,\n    \"imatge\": \"https://res.cloudinary.com/nrnw845x/image/upload/f_auto,q_auto/PerfumPerDefecte\"\n  },\n  {\n    \"id\": 14,\n    \"nom\": \"Bona Noia\",\n    \"categoria\": \"Karol Herrero\",\n    \"preu\": 118,\n    \"percentatgeIva\": 21,\n    \"preuAmbIva\": 142.78,\n    \"contingut\": 80,\n    \"imatge\": \"https://res.cloudinary.com/nrnw845x/image/upload/f_auto,q_auto/PerfumPerDefecte\"\n  },\n  {\n    \"id\": 15,\n    \"nom\": \"Cupido\",\n    \"categoria\": \"Versachi\",\n    \"preu\": 92,\n    \"percentatgeIva\": 4,\n    \"preuAmbIva\": 95.68,\n    \"contingut\": 100,\n    \"imatge\": \"https://res.cloudinary.com/nrnw845x/image/upload/f_auto,q_auto/PerfumPerDefecte\"\n  },\n  {\n    \"id\": 2,\n    \"nom\": \"Escàndol\",\n    \"categoria\": \"Jan Pol Guti\",\n    \"preu\": 95,\n    \"percentatgeIva\": 21,\n    \"preuAmbIva\": 114.95,\n    \"contingut\": 80,\n    \"imatge\": \"https://res.cloudinary.com/nrnw845x/image/upload/f_auto,q_auto/PerfumPerDefecte\"\n  },\n  {\n    \"id\": 9,\n    \"nom\": \"J'estimo\",\n    \"categoria\": \"Dios\",\n    \"preu\": 105,\n    \"percentatgeIva\": 10,\n    \"preuAmbIva\": 115.5,\n    \"contingut\": 50,\n    \"imatge\": \"https://res.cloudinary.com/nrnw845x/image/upload/f_auto,q_auto/PerfumPerDefecte\"\n  },\n  {\n    \"id\": 1,\n    \"nom\": \"Le Mascle\",\n    \"categoria\": \"Jan Pol Guti\",\n    \"preu\": 89,\n    \"percentatgeIva\": 21,\n    \"preuAmbIva\": 107.69,\n    \"contingut\": 125,\n    \"imatge\": \"https://res.cloudinary.com/nrnw845x/image/upload/f_auto,q_auto/PerfumPerDefecte\"\n  },\n  {\n    \"id\": 5,\n    \"nom\": \"Lliure\",\n    \"categoria\": \"Ines San Laura\",\n    \"preu\": 99,\n    \"percentatgeIva\": 10,\n    \"preuAmbIva\": 108.9,\n    \"contingut\": 50,\n    \"imatge\": \"https://res.cloudinary.com/nrnw845x/image/upload/f_auto,q_auto/PerfumPerDefecte\"\n  },\n  {\n    \"id\": 6,\n    \"nom\": \"Nº 6\",\n    \"categoria\": \"Xanel\",\n    \"preu\": 150,\n    \"percentatgeIva\": 21,\n    \"preuAmbIva\": 181.5,\n    \"contingut\": 100,\n    \"imatge\": \"https://res.cloudinary.com/nrnw845x/image/upload/f_auto,q_auto/PerfumPerDefecte\"\n  },\n  {\n    \"id\": 3,\n    \"nom\": \"Nascut a Roma\",\n    \"categoria\": \"Valentina\",\n    \"preu\": 110,\n    \"percentatgeIva\": 21,\n    \"preuAmbIva\": 133.1,\n    \"contingut\": 100,\n    \"imatge\": \"https://res.cloudinary.com/nrnw845x/image/upload/f_auto,q_auto/PerfumPerDefecte\"\n  },\n  {\n    \"id\": 4,\n    \"nom\": \"Opi Negre\",\n    \"categoria\": \"Ines San Laura\",\n    \"preu\": 125,\n    \"percentatgeIva\": 21,\n    \"preuAmbIva\": 151.25,\n    \"contingut\": 90,\n    \"imatge\": \"https://res.cloudinary.com/nrnw845x/image/upload/f_auto,q_auto/PerfumPerDefecte\"\n  },\n  {\n    \"id\": 8,\n    \"nom\": \"Salvatge\",\n    \"categoria\": \"Dios\",\n    \"preu\": 120,\n    \"percentatgeIva\": 21,\n    \"preuAmbIva\": 145.2,\n    \"contingut\": 100,\n    \"imatge\": \"https://res.cloudinary.com/nrnw845x/image/upload/f_auto,q_auto/PerfumPerDefecte\"\n  },\n  {\n    \"id\": 12,\n    \"nom\": \"Tabac Vainilla\",\n    \"categoria\": \"Tom Audi\",\n    \"preu\": 240,\n    \"percentatgeIva\": 21,\n    \"preuAmbIva\": 290.4,\n    \"contingut\": 50,\n    \"imatge\": \"https://res.cloudinary.com/nrnw845x/image/upload/f_auto,q_auto/PerfumPerDefecte\"\n  },\n  {\n    \"id\": 13,\n    \"nom\": \"Terra de Germes\",\n    \"categoria\": \"Germes\",\n    \"preu\": 115,\n    \"percentatgeIva\": 10,\n    \"preuAmbIva\": 126.5,\n    \"contingut\": 100,\n    \"imatge\": \"https://res.cloudinary.com/nrnw845x/image/upload/f_auto,q_auto/PerfumPerDefecte\"\n  }\n]"
+            }
+          ]
+        },
+        {
+          "name": "Cercar per nom",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "[\"aigua\", [], [], [null, null]]",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/perfums/cerca",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "perfums",
+                "cerca"
+              ]
+            },
+            "description": "Cas de prova de _POST /api/perfums/cerca_: filtre per nom.\n\n**Body:** _\\[\"aigua\", \\[\\], \\[\\], \\[null, null\\]\\]_\n\n**Resultat esperat -** _**200 OK**_**:** només **Aigua de Jorge**. La cerca no distingeix majúscules ni cal escriure el nom sencer."
+          },
+          "response": [
+            {
+              "name": "Cercar per nom",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "[\"aigua\", [], [], [null, null]]",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/perfums/cerca",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "perfums",
+                    "cerca"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Vary",
+                  "value": "Origin"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Access-Control-Request-Method"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Access-Control-Request-Headers"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "215"
+                },
+                {
+                  "key": "Date",
+                  "value": "Tue, 15 Dec 2026 14:43:11 GMT"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=60"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                }
+              ],
+              "cookie": [],
+              "body": "[\n  {\n    \"id\": 10,\n    \"nom\": \"Aigua de Jorge\",\n    \"categoria\": \"Jorge Arman\",\n    \"preu\": 85,\n    \"percentatgeIva\": 4,\n    \"preuAmbIva\": 88.4,\n    \"contingut\": 100,\n    \"imatge\": \"https://res.cloudinary.com/nrnw845x/image/upload/f_auto,q_auto/PerfumPerDefecte\"\n  }\n]"
+            }
+          ]
+        },
+        {
+          "name": "Cercar per categoria",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "[\"\", [3, 5], [], [null, null]]",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/perfums/cerca",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "perfums",
+                "cerca"
+              ]
+            },
+            "description": "Cas de prova de _POST /api/perfums/cerca_: filtre per diverses categories.\n\n**Body:** _\\[\"\", \\[3, 5\\], \\[\\], \\[null, null\\]\\]_ (3 = Ines San Laura, 5 = Dios)\n\n**Resultat esperat -** _**200 OK**_**:** 4 perfums, tots els de les dues categories: **J'estimo**, **Lliure**, **Opi Negre** i **Salvatge**."
+          },
+          "response": [
+            {
+              "name": "Cercar per categoria",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "[\"\", [3, 5], [], [null, null]]",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/perfums/cerca",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "perfums",
+                    "cerca"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Vary",
+                  "value": "Origin"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Access-Control-Request-Method"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Access-Control-Request-Headers"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "828"
+                },
+                {
+                  "key": "Date",
+                  "value": "Tue, 15 Dec 2026 14:44:11 GMT"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=60"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                }
+              ],
+              "cookie": [],
+              "body": "[\n  {\n    \"id\": 9,\n    \"nom\": \"J'estimo\",\n    \"categoria\": \"Dios\",\n    \"preu\": 105,\n    \"percentatgeIva\": 10,\n    \"preuAmbIva\": 115.5,\n    \"contingut\": 50,\n    \"imatge\": \"https://res.cloudinary.com/nrnw845x/image/upload/f_auto,q_auto/PerfumPerDefecte\"\n  },\n  {\n    \"id\": 5,\n    \"nom\": \"Lliure\",\n    \"categoria\": \"Ines San Laura\",\n    \"preu\": 99,\n    \"percentatgeIva\": 10,\n    \"preuAmbIva\": 108.9,\n    \"contingut\": 50,\n    \"imatge\": \"https://res.cloudinary.com/nrnw845x/image/upload/f_auto,q_auto/PerfumPerDefecte\"\n  },\n  {\n    \"id\": 4,\n    \"nom\": \"Opi Negre\",\n    \"categoria\": \"Ines San Laura\",\n    \"preu\": 125,\n    \"percentatgeIva\": 21,\n    \"preuAmbIva\": 151.25,\n    \"contingut\": 90,\n    \"imatge\": \"https://res.cloudinary.com/nrnw845x/image/upload/f_auto,q_auto/PerfumPerDefecte\"\n  },\n  {\n    \"id\": 8,\n    \"nom\": \"Salvatge\",\n    \"categoria\": \"Dios\",\n    \"preu\": 120,\n    \"percentatgeIva\": 21,\n    \"preuAmbIva\": 145.2,\n    \"contingut\": 100,\n    \"imatge\": \"https://res.cloudinary.com/nrnw845x/image/upload/f_auto,q_auto/PerfumPerDefecte\"\n  }\n]"
+            }
+          ]
+        },
+        {
+          "name": "Cercar per ingredient",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "[\"\", [], [19, 22], [null, null]]",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/perfums/cerca",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "perfums",
+                "cerca"
+              ]
+            },
+            "description": "Cas de prova de _POST /api/perfums/cerca_: filtre per diversos ingredients.\n\n**Body:** _\\[\"\", \\[\\], \\[19, 22\\], \\[null, null\\]\\]_ (19 = Vainilla, 22 = Cardamom\n\n**Resultat esperat -** _**200 OK**_**:** els perfums que contenen vainilla, cardamom, o tots dos, sense repeticions."
+          },
+          "response": [
+            {
+              "name": "Cercar per ingredient",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "[\"\", [], [19, 22], [null, null]]",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/perfums/cerca",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "perfums",
+                    "cerca"
+                  ]
+                }
+              },
+              "status": "",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Vary",
+                  "value": "Origin"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Access-Control-Request-Method"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Access-Control-Request-Headers"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "1263"
+                },
+                {
+                  "key": "Date",
+                  "value": "Tue, 15 Dec 2026 14:45:29 GMT"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=60"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                }
+              ],
+              "cookie": [],
+              "body": "[\n  {\n    \"id\": 15,\n    \"nom\": \"Cupido\",\n    \"categoria\": \"Versachi\",\n    \"preu\": 92,\n    \"percentatgeIva\": 4,\n    \"preuAmbIva\": 95.68,\n    \"contingut\": 100,\n    \"imatge\": \"https://res.cloudinary.com/nrnw845x/image/upload/f_auto,q_auto/PerfumPerDefecte\"\n  },\n  {\n    \"id\": 1,\n    \"nom\": \"Le Mascle\",\n    \"categoria\": \"Jan Pol Guti\",\n    \"preu\": 89,\n    \"percentatgeIva\": 21,\n    \"preuAmbIva\": 107.69,\n    \"contingut\": 125,\n    \"imatge\": \"https://res.cloudinary.com/nrnw845x/image/upload/f_auto,q_auto/PerfumPerDefecte\"\n  },\n  {\n    \"id\": 5,\n    \"nom\": \"Lliure\",\n    \"categoria\": \"Ines San Laura\",\n    \"preu\": 99,\n    \"percentatgeIva\": 10,\n    \"preuAmbIva\": 108.9,\n    \"contingut\": 50,\n    \"imatge\": \"https://res.cloudinary.com/nrnw845x/image/upload/f_auto,q_auto/PerfumPerDefecte\"\n  },\n  {\n    \"id\": 3,\n    \"nom\": \"Nascut a Roma\",\n    \"categoria\": \"Valentina\",\n    \"preu\": 110,\n    \"percentatgeIva\": 21,\n    \"preuAmbIva\": 133.1,\n    \"contingut\": 100,\n    \"imatge\": \"https://res.cloudinary.com/nrnw845x/image/upload/f_auto,q_auto/PerfumPerDefecte\"\n  },\n  {\n    \"id\": 4,\n    \"nom\": \"Opi Negre\",\n    \"categoria\": \"Ines San Laura\",\n    \"preu\": 125,\n    \"percentatgeIva\": 21,\n    \"preuAmbIva\": 151.25,\n    \"contingut\": 90,\n    \"imatge\": \"https://res.cloudinary.com/nrnw845x/image/upload/f_auto,q_auto/PerfumPerDefecte\"\n  },\n  {\n    \"id\": 12,\n    \"nom\": \"Tabac Vainilla\",\n    \"categoria\": \"Tom Audi\",\n    \"preu\": 240,\n    \"percentatgeIva\": 21,\n    \"preuAmbIva\": 290.4,\n    \"contingut\": 50,\n    \"imatge\": \"https://res.cloudinary.com/nrnw845x/image/upload/f_auto,q_auto/PerfumPerDefecte\"\n  }\n]"
+            }
+          ]
+        },
+        {
+          "name": "Cercar per preu",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "[\"\", [], [], [100, 150]]",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/perfums/cerca",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "perfums",
+                "cerca"
+              ]
+            },
+            "description": "Cas de prova de _POST /api/perfums/cerca_: filtre per rang de preu amb IVA.\n\n**Body:** _\\[\"\", \\[\\], \\[\\], \\[100, 150\\]\\]_\n\n**Resultat esperat -** _**200 OK**_**:** 8 perfums amb _preuAmbIva_ entre 100 i 150 €: **Bona Noia**, **Escàndol**, **J'estimo**, **Le Mascle**, **Lliure**, **Nascut a Roma**, **Salvatge** i **Terra de Germes**."
+          },
+          "response": [
+            {
+              "name": "Cercar per preu",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "[\"\", [], [], [100, 150]]",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/perfums/cerca",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "perfums",
+                    "cerca"
+                  ]
+                }
+              },
+              "status": "",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Vary",
+                  "value": "Origin"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Access-Control-Request-Method"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Access-Control-Request-Headers"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "1675"
+                },
+                {
+                  "key": "Date",
+                  "value": "Tue, 15 Dec 2026 14:49:41 GMT"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=60"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                }
+              ],
+              "cookie": [],
+              "body": "[\n  {\n    \"id\": 14,\n    \"nom\": \"Bona Noia\",\n    \"categoria\": \"Karol Herrero\",\n    \"preu\": 118,\n    \"percentatgeIva\": 21,\n    \"preuAmbIva\": 142.78,\n    \"contingut\": 80,\n    \"imatge\": \"https://res.cloudinary.com/nrnw845x/image/upload/f_auto,q_auto/PerfumPerDefecte\"\n  },\n  {\n    \"id\": 2,\n    \"nom\": \"Escàndol\",\n    \"categoria\": \"Jan Pol Guti\",\n    \"preu\": 95,\n    \"percentatgeIva\": 21,\n    \"preuAmbIva\": 114.95,\n    \"contingut\": 80,\n    \"imatge\": \"https://res.cloudinary.com/nrnw845x/image/upload/f_auto,q_auto/PerfumPerDefecte\"\n  },\n  {\n    \"id\": 9,\n    \"nom\": \"J'estimo\",\n    \"categoria\": \"Dios\",\n    \"preu\": 105,\n    \"percentatgeIva\": 10,\n    \"preuAmbIva\": 115.5,\n    \"contingut\": 50,\n    \"imatge\": \"https://res.cloudinary.com/nrnw845x/image/upload/f_auto,q_auto/PerfumPerDefecte\"\n  },\n  {\n    \"id\": 1,\n    \"nom\": \"Le Mascle\",\n    \"categoria\": \"Jan Pol Guti\",\n    \"preu\": 89,\n    \"percentatgeIva\": 21,\n    \"preuAmbIva\": 107.69,\n    \"contingut\": 125,\n    \"imatge\": \"https://res.cloudinary.com/nrnw845x/image/upload/f_auto,q_auto/PerfumPerDefecte\"\n  },\n  {\n    \"id\": 5,\n    \"nom\": \"Lliure\",\n    \"categoria\": \"Ines San Laura\",\n    \"preu\": 99,\n    \"percentatgeIva\": 10,\n    \"preuAmbIva\": 108.9,\n    \"contingut\": 50,\n    \"imatge\": \"https://res.cloudinary.com/nrnw845x/image/upload/f_auto,q_auto/PerfumPerDefecte\"\n  },\n  {\n    \"id\": 3,\n    \"nom\": \"Nascut a Roma\",\n    \"categoria\": \"Valentina\",\n    \"preu\": 110,\n    \"percentatgeIva\": 21,\n    \"preuAmbIva\": 133.1,\n    \"contingut\": 100,\n    \"imatge\": \"https://res.cloudinary.com/nrnw845x/image/upload/f_auto,q_auto/PerfumPerDefecte\"\n  },\n  {\n    \"id\": 8,\n    \"nom\": \"Salvatge\",\n    \"categoria\": \"Dios\",\n    \"preu\": 120,\n    \"percentatgeIva\": 21,\n    \"preuAmbIva\": 145.2,\n    \"contingut\": 100,\n    \"imatge\": \"https://res.cloudinary.com/nrnw845x/image/upload/f_auto,q_auto/PerfumPerDefecte\"\n  },\n  {\n    \"id\": 13,\n    \"nom\": \"Terra de Germes\",\n    \"categoria\": \"Germes\",\n    \"preu\": 115,\n    \"percentatgeIva\": 10,\n    \"preuAmbIva\": 126.5,\n    \"contingut\": 100,\n    \"imatge\": \"https://res.cloudinary.com/nrnw845x/image/upload/f_auto,q_auto/PerfumPerDefecte\"\n  }\n]"
+            }
+          ]
+        },
+        {
+          "name": "Cercar per preu maxim",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "[\"\", [], [], [null, 100]]",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/perfums/cerca",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "perfums",
+                "cerca"
+              ]
+            },
+            "description": "Cas de prova de _POST /api/perfums/cerca_: filtre amb només un límit de preu.\n\n**Body:** _\\[\"\", \\[\\], \\[\\], \\[null, 100\\]\\]_\n\n**Resultat esperat -** _**200 OK**_**:** 2 perfums amb _preuAmbIva_ fins a 100: **Aigua de Jorge** i **Cupido**."
+          },
+          "response": [
+            {
+              "name": "Cercar per preu maxim",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "[\"\", [], [], [null, 100]]",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/perfums/cerca",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "perfums",
+                    "cerca"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Vary",
+                  "value": "Origin"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Access-Control-Request-Method"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Access-Control-Request-Headers"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "418"
+                },
+                {
+                  "key": "Date",
+                  "value": "Tue, 15 Dec 2026 14:50:33 GMT"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=60"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                }
+              ],
+              "cookie": [],
+              "body": "[\n  {\n    \"id\": 10,\n    \"nom\": \"Aigua de Jorge\",\n    \"categoria\": \"Jorge Arman\",\n    \"preu\": 85,\n    \"percentatgeIva\": 4,\n    \"preuAmbIva\": 88.4,\n    \"contingut\": 100,\n    \"imatge\": \"https://res.cloudinary.com/nrnw845x/image/upload/f_auto,q_auto/PerfumPerDefecte\"\n  },\n  {\n    \"id\": 15,\n    \"nom\": \"Cupido\",\n    \"categoria\": \"Versachi\",\n    \"preu\": 92,\n    \"percentatgeIva\": 4,\n    \"preuAmbIva\": 95.68,\n    \"contingut\": 100,\n    \"imatge\": \"https://res.cloudinary.com/nrnw845x/image/upload/f_auto,q_auto/PerfumPerDefecte\"\n  }\n]"
+            }
+          ]
+        },
+        {
+          "name": "Cercar amb filtres combinats",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "[\"\", [3, 5], [], [100, 150]]",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/perfums/cerca",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "perfums",
+                "cerca"
+              ]
+            },
+            "description": "Cas de prova de _POST /api/perfums/cerca_: diversos filtres alhora (s'han de complir tots).\n\n**Body:** _\\[\"\", \\[3, 5\\], \\[\\], \\[100, 150\\]\\]_\n\n**Resultat esperat -** _**200 OK**_**:** 3 perfums de les categories Ines San Laura o Dios amb preu entre 100 i 150 €: **J'estimo**, **Lliure** i **Salvatge**."
+          },
+          "response": [
+            {
+              "name": "Cercar amb filtres combinats",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "[\"\", [3, 5], [], [100, 150]]",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/perfums/cerca",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "perfums",
+                    "cerca"
+                  ]
+                }
+              },
+              "status": "",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Vary",
+                  "value": "Origin"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Access-Control-Request-Method"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Access-Control-Request-Headers"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "615"
+                },
+                {
+                  "key": "Date",
+                  "value": "Tue, 15 Dec 2026 14:54:13 GMT"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=60"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                }
+              ],
+              "cookie": [],
+              "body": "[\n  {\n    \"id\": 9,\n    \"nom\": \"J'estimo\",\n    \"categoria\": \"Dios\",\n    \"preu\": 105,\n    \"percentatgeIva\": 10,\n    \"preuAmbIva\": 115.5,\n    \"contingut\": 50,\n    \"imatge\": \"https://res.cloudinary.com/nrnw845x/image/upload/f_auto,q_auto/PerfumPerDefecte\"\n  },\n  {\n    \"id\": 5,\n    \"nom\": \"Lliure\",\n    \"categoria\": \"Ines San Laura\",\n    \"preu\": 99,\n    \"percentatgeIva\": 10,\n    \"preuAmbIva\": 108.9,\n    \"contingut\": 50,\n    \"imatge\": \"https://res.cloudinary.com/nrnw845x/image/upload/f_auto,q_auto/PerfumPerDefecte\"\n  },\n  {\n    \"id\": 8,\n    \"nom\": \"Salvatge\",\n    \"categoria\": \"Dios\",\n    \"preu\": 120,\n    \"percentatgeIva\": 21,\n    \"preuAmbIva\": 145.2,\n    \"contingut\": 100,\n    \"imatge\": \"https://res.cloudinary.com/nrnw845x/image/upload/f_auto,q_auto/PerfumPerDefecte\"\n  }\n]"
+            }
+          ]
+        },
+        {
+          "name": "Preu minim > maxim",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "[\"\", [], [], [150, 100]]",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/perfums/cerca",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "perfums",
+                "cerca"
+              ]
+            },
+            "description": "Cas de prova d'error de _POST /api/perfums/cerca_: rang de preu impossible.\n\n**Body:** _\\[\"\", \\[\\], \\[\\], \\[150, 100\\]\\]_\n\n**Resultat esperat -** _**400 Bad Request**_ amb _codi_ = _PREU_INVALID_."
+          },
+          "response": [
+            {
+              "name": "Preu minim > maxim",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "[\"\", [], [], [150, 100]]",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/perfums/cerca",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "perfums",
+                    "cerca"
+                  ]
+                }
+              },
+              "status": "",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Vary",
+                  "value": "Origin"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Access-Control-Request-Method"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Access-Control-Request-Headers"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Transfer-Encoding",
+                  "value": "chunked"
+                },
+                {
+                  "key": "Date",
+                  "value": "Tue, 15 Dec 2026 14:53:23 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"codi\": \"PREU_INVALID\",\n  \"missatge\": \"El preu mínim no pot ser més gran que el màxim\",\n  \"camps\": {}\n}"
+            }
+          ]
+        },
+        {
+          "name": "Preu amb un posicio",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "[\"\", [], [], [100]]",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/perfums/cerca",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "perfums",
+                "cerca"
+              ]
+            },
+            "description": "Cas de prova d'error de _POST /api/perfums/cerca_: el filtre de preu no té 2 posicions.\n\n**Body:** _\\[\"\", \\[\\], \\[\\], \\[100\\]\\]_\n\n**Resultat esperat -** _**400 Bad Request**_ amb _codi_ = _VALIDACIO_ i l'error al camp _preu_.."
+          },
+          "response": [
+            {
+              "name": "Preu amb un posicio",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "[\"\", [], [], [100]]",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/perfums/cerca",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "perfums",
+                    "cerca"
+                  ]
+                }
+              },
+              "status": "",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Vary",
+                  "value": "Origin"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Access-Control-Request-Method"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Access-Control-Request-Headers"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Transfer-Encoding",
+                  "value": "chunked"
+                },
+                {
+                  "key": "Date",
+                  "value": "Tue, 15 Dec 2026 14:54:54 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"codi\": \"VALIDACIO\",\n  \"missatge\": \"Hi ha camps incorrectes\",\n  \"camps\": {\n    \"preu\": \"El filtre de preu ha de tenir exactament 2 posicions [mínim, màxim]\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Preu negatiu",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "[\"\", [], [], [-5, 100]]",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/perfums/cerca",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "perfums",
+                "cerca"
+              ]
+            },
+            "description": "Cas de prova d'error de _POST /api/perfums/cerca_: preu negatiu.\n\n**Body:** _\\[\"\", \\[\\], \\[\\], \\[-5, 100\\]\\]_\n\n**Resultat esperat -** _**400 Bad Request**_ amb _codi_ = _VALIDACIO_ i l'error al camp _preu\\[0\\]_."
+          },
+          "response": [
+            {
+              "name": "Preu negatiu",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "[\"\", [], [], [-5, 100]]",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/perfums/cerca",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "perfums",
+                    "cerca"
+                  ]
+                }
+              },
+              "status": "",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Vary",
+                  "value": "Origin"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Access-Control-Request-Method"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Access-Control-Request-Headers"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Transfer-Encoding",
+                  "value": "chunked"
+                },
+                {
+                  "key": "Date",
+                  "value": "Tue, 15 Dec 2026 14:55:47 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"codi\": \"VALIDACIO\",\n  \"missatge\": \"Hi ha camps incorrectes\",\n  \"camps\": {\n    \"preu[0]\": \"El preu no pot ser negatiu\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Massa posicions",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "[\"\", [], [], [null, null], \"x\"]",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/perfums/cerca",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "perfums",
+                "cerca"
+              ]
+            },
+            "description": "Cas de prova d'error de _POST /api/perfums/cerca_: l'array té més de 4 posicions.\n\n**Body:** _\\[\"\", \\[\\], \\[\\], \\[null, null\\], \"x\"\\]_\n\n**Resultat esperat -** _**400 Bad Request**_ amb _codi_ = _JSON_INVALID_."
+          },
+          "response": [
+            {
+              "name": "Massa posicions",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "[\"\", [], [], [null, null], \"x\"]",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/perfums/cerca",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "perfums",
+                    "cerca"
+                  ]
+                }
+              },
+              "status": "",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Vary",
+                  "value": "Origin"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Access-Control-Request-Method"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Access-Control-Request-Headers"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Transfer-Encoding",
+                  "value": "chunked"
+                },
+                {
+                  "key": "Date",
+                  "value": "Tue, 15 Dec 2026 15:07:20 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"codi\": \"JSON_INVALID\",\n  \"missatge\": \"El cos de la petició no és un JSON vàlid\",\n  \"camps\": {}\n}"
+            }
+          ]
         }
       ]
     },
     {
       "name": "Comandes",
       "item": []
+    },
+    {
+      "name": "Ingredients",
+      "item": [
+        {
+          "name": "Llistar ingredients",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/ingredients",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "ingredients"
+              ]
+            },
+            "description": "Retorna tots els ingredients, ordenats alfabèticament per nom.\n\nS'utilitza per omplir el filtre d'ingredients del catàleg.\n\n**Paràmetres:** cap.\n\n**Resposta correcta -** _**200 OK**_\n\n``` markdown\n| Camp | Tipus | Descripció |\n|------|-------|------------|\n| `id` | número | Identificador de l'ingredient |\n| `nom` | text | Nom de l'ingredient |\n\n ```\n\n**Errors possibles**\n\n``` markdown\n| Codi | `codi` de l'error | Quan passa |\n|------|-------------------|------------|\n| `500` | `ERROR_INTERN` | El servidor no pot accedir a la base de dades |\n\n ```"
+          },
+          "response": [
+            {
+              "name": "Llistar ingredients",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/ingredients",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "ingredients"
+                  ]
+                }
+              },
+              "status": "",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Vary",
+                  "value": "Origin"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Access-Control-Request-Method"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Access-Control-Request-Headers"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "1999"
+                },
+                {
+                  "key": "Date",
+                  "value": "Tue, 15 Dec 2026 14:41:32 GMT"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=60"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                }
+              ],
+              "cookie": [],
+              "body": "[\n  {\n    \"id\": 2,\n    \"nom\": \"Aigua destilada\"\n  },\n  {\n    \"id\": 26,\n    \"nom\": \"Aldehids\"\n  },\n  {\n    \"id\": 35,\n    \"nom\": \"Alfàbrega\"\n  },\n  {\n    \"id\": 67,\n    \"nom\": \"Ambre\"\n  },\n  {\n    \"id\": 25,\n    \"nom\": \"Ambroxan\"\n  },\n  {\n    \"id\": 54,\n    \"nom\": \"Ametlla\"\n  },\n  {\n    \"id\": 29,\n    \"nom\": \"Aranja\"\n  },\n  {\n    \"id\": 72,\n    \"nom\": \"Bedoll\"\n  },\n  {\n    \"id\": 68,\n    \"nom\": \"Benjuí\"\n  },\n  {\n    \"id\": 4,\n    \"nom\": \"Bergamota\"\n  },\n  {\n    \"id\": 50,\n    \"nom\": \"Cacau\"\n  },\n  {\n    \"id\": 51,\n    \"nom\": \"Cafè\"\n  },\n  {\n    \"id\": 21,\n    \"nom\": \"Canyella\"\n  },\n  {\n    \"id\": 53,\n    \"nom\": \"Caramel\"\n  },\n  {\n    \"id\": 22,\n    \"nom\": \"Cardamom\"\n  },\n  {\n    \"id\": 61,\n    \"nom\": \"Cassis\"\n  },\n  {\n    \"id\": 14,\n    \"nom\": \"Cedre\"\n  },\n  {\n    \"id\": 70,\n    \"nom\": \"Ciprès\"\n  },\n  {\n    \"id\": 37,\n    \"nom\": \"Clau\"\n  },\n  {\n    \"id\": 55,\n    \"nom\": \"Coco\"\n  },\n  {\n    \"id\": 64,\n    \"nom\": \"Cuir\"\n  },\n  {\n    \"id\": 17,\n    \"nom\": \"Encens\"\n  },\n  {\n    \"id\": 1,\n    \"nom\": \"Etanol\"\n  },\n  {\n    \"id\": 33,\n    \"nom\": \"Farigola\"\n  },\n  {\n    \"id\": 63,\n    \"nom\": \"Figa\"\n  },\n  {\n    \"id\": 3,\n    \"nom\": \"Fixador\"\n  },\n  {\n    \"id\": 47,\n    \"nom\": \"Flor de taronger\"\n  },\n  {\n    \"id\": 43,\n    \"nom\": \"Gardènia\"\n  },\n  {\n    \"id\": 48,\n    \"nom\": \"Gerani\"\n  },\n  {\n    \"id\": 60,\n    \"nom\": \"Gerds\"\n  },\n  {\n    \"id\": 10,\n    \"nom\": \"Gessamí\"\n  },\n  {\n    \"id\": 36,\n    \"nom\": \"Gingebre\"\n  },\n  {\n    \"id\": 20,\n    \"nom\": \"Haba tonka\"\n  },\n  {\n    \"id\": 49,\n    \"nom\": \"Heliotrop\"\n  },\n  {\n    \"id\": 40,\n    \"nom\": \"Iris\"\n  },\n  {\n    \"id\": 27,\n    \"nom\": \"ISO E Super\"\n  },\n  {\n    \"id\": 69,\n    \"nom\": \"Làbdanum\"\n  },\n  {\n    \"id\": 8,\n    \"nom\": \"Lavanda\"\n  },\n  {\n    \"id\": 30,\n    \"nom\": \"Llima\"\n  },\n  {\n    \"id\": 5,\n    \"nom\": \"Llimona\"\n  },\n  {\n    \"id\": 62,\n    \"nom\": \"Maduixa\"\n  },\n  {\n    \"id\": 44,\n    \"nom\": \"Magnòlia\"\n  },\n  {\n    \"id\": 28,\n    \"nom\": \"Mandarina\"\n  },\n  {\n    \"id\": 52,\n    \"nom\": \"Mel\"\n  },\n  {\n    \"id\": 31,\n    \"nom\": \"Menta\"\n  },\n  {\n    \"id\": 24,\n    \"nom\": \"Mesc blanc\"\n  },\n  {\n    \"id\": 18,\n    \"nom\": \"Mirra\"\n  },\n  {\n    \"id\": 73,\n    \"nom\": \"Molsa de roure\"\n  },\n  {\n    \"id\": 41,\n    \"nom\": \"Muguet\"\n  },\n  {\n    \"id\": 7,\n    \"nom\": \"Neroli\"\n  },\n  {\n    \"id\": 74,\n    \"nom\": \"Notes marines\"\n  },\n  {\n    \"id\": 38,\n    \"nom\": \"Nou moscada\"\n  },\n  {\n    \"id\": 46,\n    \"nom\": \"Orquídia\"\n  },\n  {\n    \"id\": 66,\n    \"nom\": \"Oud\"\n  },\n  {\n    \"id\": 16,\n    \"nom\": \"Pachulí\"\n  },\n  {\n    \"id\": 23,\n    \"nom\": \"Pebre\"\n  },\n  {\n    \"id\": 45,\n    \"nom\": \"Peònia\"\n  },\n  {\n    \"id\": 57,\n    \"nom\": \"Pera\"\n  },\n  {\n    \"id\": 71,\n    \"nom\": \"Pi\"\n  },\n  {\n    \"id\": 59,\n    \"nom\": \"Pinya\"\n  },\n  {\n    \"id\": 58,\n    \"nom\": \"Poma\"\n  },\n  {\n    \"id\": 56,\n    \"nom\": \"Préssec\"\n  },\n  {\n    \"id\": 77,\n    \"nom\": \"Rom\"\n  },\n  {\n    \"id\": 32,\n    \"nom\": \"Romaní\"\n  },\n  {\n    \"id\": 9,\n    \"nom\": \"Rosa\"\n  },\n  {\n    \"id\": 39,\n    \"nom\": \"Safrà\"\n  },\n  {\n    \"id\": 34,\n    \"nom\": \"Sàlvia\"\n  },\n  {\n    \"id\": 13,\n    \"nom\": \"Sàndal\"\n  },\n  {\n    \"id\": 65,\n    \"nom\": \"Tabac\"\n  },\n  {\n    \"id\": 6,\n    \"nom\": \"Taronja\"\n  },\n  {\n    \"id\": 76,\n    \"nom\": \"Te negre\"\n  },\n  {\n    \"id\": 75,\n    \"nom\": \"Te verd\"\n  },\n  {\n    \"id\": 42,\n    \"nom\": \"Tuberosa\"\n  },\n  {\n    \"id\": 19,\n    \"nom\": \"Vainilla\"\n  },\n  {\n    \"id\": 15,\n    \"nom\": \"Vetiver\"\n  },\n  {\n    \"id\": 12,\n    \"nom\": \"Violeta\"\n  },\n  {\n    \"id\": 11,\n    \"nom\": \"Ylang-ylang\"\n  }\n]"
+            }
+          ]
+        }
+      ]
     }
   ],
   "variable": [
