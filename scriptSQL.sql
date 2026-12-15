@@ -135,7 +135,7 @@ CREATE TABLE ingredient_perfum (
     CONSTRAINT fk_ing_perf_perfum     FOREIGN KEY (id_perfum)
         REFERENCES perfum(id) ON DELETE CASCADE,
     CONSTRAINT fk_ing_perf_ingredient FOREIGN KEY (id_ingredient)
-        REFERENCES ingredient(id),
+        REFERENCES ingredient(id)
 );
 
 -- ---------------------------------------------------------------------
